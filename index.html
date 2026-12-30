@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183f32">
+  <meta name="description" content="Jelajahi keindahan Desa Wisata Alam Sejahtera: air terjun, camping, kuliner lokal, dan spot foto alam.">
+  <title>Jelajah Desa — Temukan Keindahan Alam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --forest:#183f32; --forest-2:#244f3d; --sage:#a8bca5; --cream:#f5f3eb;
+      --paper:#fffefa; --ink:#202820; --muted:#6e796f; --line:#e5e9e2;
+      --gold:#d7a85b; --shadow:0 18px 55px rgba(24,63,50,.10);
+      --radius:22px; --container:1160px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+    body.no-scroll{overflow:hidden}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(var(--container),calc(100% - 48px));margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--forest-2);font-size:.76rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--gold)}
+    .section{padding:104px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}
+    .section-head h2,.about-copy h2,.contact-copy h2{font:800 clamp(2rem,4vw,3.15rem)/1.15 "Manrope",sans-serif;letter-spacing:-.045em;color:var(--forest);margin-top:13px}
+    .section-head p{max-width:470px;color:var(--muted);font-size:.98rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:999px;padding:13px 21px;font-weight:700;font-size:.9rem;transition:.25s ease}
+    .btn-primary{background:var(--forest);color:white;box-shadow:0 8px 22px rgba(24,63,50,.18)}
+    .btn-primary:hover{background:#102f25;transform:translateY(-2px)}
+    .btn-light{background:white;color:var(--forest)}
+    .btn-light:hover{background:var(--cream);transform:translateY(-2px)}
+    .btn-outline{border-color:#cbd6cb;color:var(--forest);background:transparent}
+    .btn-outline:hover{background:var(--forest);color:white;border-color:var(--forest)}
+    .text-link{display:inline-flex;align-items:center;gap:9px;color:var(--forest);font-weight:800;font-size:.9rem}
+    .text-link i{transition:transform .2s}.text-link:hover i{transform:translateX(5px)}
+    /* Navigation */
+    .site-header{position:fixed;inset:0 0 auto;z-index:1000;background:rgba(255,254,250,.91);backdrop-filter:blur(16px);border-bottom:1px solid rgba(229,233,226,.8);transition:.25s}
+    .nav-wrap{height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+    .brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--forest);color:#fff;font-size:1.05rem}
+    .brand-name{font:800 1rem "Manrope",sans-serif;letter-spacing:.09em;color:var(--forest)}
+    .brand-name small{display:block;font:600 .59rem "DM Sans",sans-serif;letter-spacing:.17em;color:#849186;margin-top:-2px}
+    .nav-links{display:flex;align-items:center;gap:27px;list-style:none}
+    .nav-links a{font-size:.84rem;font-weight:700;color:#58645a;transition:.2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--forest)}
+    .nav-cta{padding:11px 17px;font-size:.82rem}
+    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:white;color:var(--forest);font-size:1.1rem}
+    /* Hero */
+    .hero{min-height:740px;height:min(850px,100svh);position:relative;display:flex;align-items:center;color:white;overflow:hidden;background:#203d30}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,35,27,.82) 0%,rgba(12,35,27,.55) 48%,rgba(12,35,27,.13) 100%),url("https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=2200&q=90") center/cover}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,rgba(9,28,21,.35));pointer-events:none}
+    .hero-content{position:relative;z-index:1;padding-top:82px;max-width:760px}
+    .hero-kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .hero-kicker i{color:#e6c48c}
+    .hero h1{font:800 clamp(3rem,7vw,6.1rem)/1.04 "Manrope",sans-serif;letter-spacing:-.065em;margin:26px 0 22px;max-width:790px}
+    .hero h1 span{color:#c8d8c2}
+    .hero-desc{max-width:570px;color:rgba(255,255,255,.82);font-size:1.08rem;line-height:1.8}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+    .hero-meta{display:flex;align-items:center;gap:28px;margin-top:54px;color:rgba(255,255,255,.85);font-size:.82rem}
+    .hero-meta span{display:flex;align-items:center;gap:9px}.hero-meta i{color:#e6c48c}
+    .hero-scroll{position:absolute;right:max(24px,calc((100vw - var(--container))/2));bottom:54px;z-index:2;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+    /* Intro strip */
+    .intro-strip{background:var(--cream);padding:28px 0}
+    .intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .intro-item{display:flex;align-items:center;justify-content:center;gap:13px;color:var(--forest)}
+    .intro-item i{font-size:1.2rem;color:#78917a}
+    .intro-item strong{display:block;font:800 .9rem "Manrope",sans-serif}
+    .intro-item small{display:block;color:var(--muted);font-size:.75rem}
+    /* Destinations */
+    .destinations{background:var(--paper)}
+    .destination-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .destination-card{position:relative;min-height:390px;border-radius:var(--radius);overflow:hidden;background:#dfe7dc;isolation:isolate;box-shadow:var(--shadow)}
+    .destination-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+    .destination-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 28%,rgba(9,31,22,.83) 100%);z-index:0}
+    .destination-card:hover img{transform:scale(1.07)}
+    .destination-content{position:absolute;z-index:1;inset:auto 22px 23px;color:white}
+    .destination-tag{display:inline-block;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:.68rem;font-weight:700;letter-spacing:.06em;margin-bottom:11px}
+    .destination-content h3{font:800 1.28rem "Manrope",sans-serif;margin-bottom:7px}
+    .destination-content p{font-size:.78rem;color:rgba(255,255,255,.8);line-height:1.55;margin-bottom:13px}
+    .destination-content a{font-size:.78rem;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+    /* About */
+    .about{background:var(--cream)}
+    .about-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:80px;align-items:center}
+    .about-visual{position:relative;padding:0 35px 35px 0}
+    .about-main{width:100%;height:520px;object-fit:cover;border-radius:28px}
+    .about-small{position:absolute;width:46%;height:205px;object-fit:cover;right:0;bottom:0;border:9px solid var(--cream);border-radius:25px}
+    .about-stamp{position:absolute;left:-22px;top:38px;width:112px;height:112px;border-radius:50%;background:var(--forest);color:white;display:grid;place-items:center;text-align:center;font:700 .73rem/1.35 "Manrope",sans-serif;transform:rotate(-10deg);box-shadow:var(--shadow)}
+    .about-copy h2{margin-bottom:22px}
+    .about-copy>p{color:var(--muted);margin-bottom:17px}
+    .about-values{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:28px 0}
+    .value-item{display:flex;gap:12px;align-items:flex-start}
+    .value-icon{width:39px;height:39px;flex-shrink:0;border-radius:12px;background:#e0e9dc;color:var(--forest);display:grid;place-items:center}
+    .value-item strong{font:800 .85rem "Manrope",sans-serif;color:var(--forest);display:block}
+    .value-item small{font-size:.76rem;color:var(--muted)}
+    /* Gallery */
+    .gallery{background:var(--paper)}
+    .filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px}
+    .filter-btn{padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:white;color:#667268;font-size:.8rem;font-weight:700;transition:.2s}
+    .filter-btn:hover,.filter-btn.active{background:var(--forest);border-color:var(--forest);color:white}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:235px;gap:15px}
+    .gallery-item{position:relative;border:0;border-radius:18px;overflow:hidden;background:#e3e8e1;padding:0;text-align:left}
+    .gallery-item:nth-child(1),.gallery-item:nth-child(5){grid-row:span 2}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+    .gallery-item:hover img{transform:scale(1.06)}
+    .gallery-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+    .gallery-caption{position:absolute;z-index:1;left:18px;bottom:16px;color:white;font:700 .9rem "Manrope",sans-serif}
+    .gallery-caption small{display:block;font:500 .7rem "DM Sans",sans-serif;color:rgba(255,255,255,.78)}
+    .gallery-item[hidden]{display:none}
+    /* Video */
+    .videos{background:var(--forest);color:white}
+    .videos .eyebrow{color:#c8d8c2}
+    .videos .section-head h2{color:white}
+    .videos .section-head p{color:rgba(255,255,255,.67)}
+    .video-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+    .video-card{border-radius:20px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13)}
+    .video-thumb{position:relative;width:100%;height:220px;border:0;padding:0;overflow:hidden;background:#284b3c}
+    .video-card:first-child .video-thumb{height:270px}
+    .video-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .video-thumb:hover img{transform:scale(1.05)}
+    .play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:white;color:var(--forest);box-shadow:0 8px 25px rgba(0,0,0,.2);padding-left:3px}
+    .video-info{padding:18px 19px 20px}
+    .video-info small{color:#c8d8c2;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .video-info h3{font:800 1.02rem "Manrope",sans-serif;margin:7px 0}
+    .video-info p{font-size:.78rem;color:rgba(255,255,255,.65)}
+    /* Location */
+    .location{background:var(--cream)}
+    .location-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:stretch}
+    .location-copy{padding:15px 0}
+    .location-copy h2{font:800 clamp(2rem,4vw,3.1rem)/1.15 "Manrope",sans-serif;color:var(--forest);letter-spacing:-.045em;margin:14px 0 17px}
+    .location-copy>p{color:var(--muted);margin-bottom:28px}
+    .location-detail{display:flex;gap:14px;margin:20px 0}
+    .location-detail i{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#e3eadf;color:var(--forest);flex-shrink:0}
+    .location-detail strong{display:block;font-size:.87rem;color:var(--forest)}
+    .location-detail span{display:block;color:var(--muted);font-size:.8rem}
+    .map-frame{min-height:430px;border:0;width:100%;height:100%;border-radius:24px;box-shadow:var(--shadow);background:#e4e9e1}
+    .map-note{font-size:.72rem;color:#798579;margin-top:10px}
+    /* Contact */
+    .contact{background:var(--paper)}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px}
+    .contact-copy h2{margin-bottom:17px}
+    .contact-copy>p{color:var(--muted);margin-bottom:28px}
+    .contact-card{background:var(--cream);border-radius:20px;padding:18px;display:flex;align-items:center;gap:14px;margin:12px 0}
+    .contact-card i{width:43px;height:43px;display:grid;place-items:center;background:white;border-radius:13px;color:var(--forest)}
+    .contact-card strong{display:block;font-size:.85rem;color:var(--forest)}
+    .contact-card span{font-size:.8rem;color:var(--muted)}
+    .contact-form{padding:34px;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);background:white}
+    .form-title{font:800 1.3rem "Manrope",sans-serif;color:var(--forest);margin-bottom:7px}
+    .form-subtitle{font-size:.82rem;color:var(--muted);margin-bottom:23px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .form-group{margin-bottom:16px}
+    .form-group label{display:block;font-size:.78rem;font-weight:700;color:#455449;margin-bottom:7px}
+    .form-group input,.form-group textarea{width:100%;border:1px solid #dfe5dc;border-radius:12px;padding:13px 14px;outline:none;background:#fffefa;color:var(--ink);transition:.2s;font-size:.86rem}
+    .form-group input:focus,.form-group textarea:focus{border-color:#78977e;box-shadow:0 0 0 3px rgba(120,151,126,.13)}
+    .form-group textarea{min-height:130px;resize:vertical}
+    .form-message{font-size:.8rem;margin-top:12px;min-height:20px}
+    .form-message.success{color:#247346}.form-message.error{color:#b33b35}
+    /* Footer */
+    .footer{background:#102e24;color:white;padding:62px 0 25px}
+    .footer-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr 1fr;gap:40px;padding-bottom:42px}
+    .footer .brand-name{color:white}.footer .brand-name small{color:#a7b7aa}
+    .footer-about p{font-size:.82rem;color:rgba(255,255,255,.62);max-width:310px;margin-top:18px}
+    .footer h4{font:800 .88rem "Manrope",sans-serif;margin-bottom:17px}
+    .footer-links{list-style:none;display:grid;gap:10px}
+    .footer-links a{font-size:.8rem;color:rgba(255,255,255,.65);transition:.2s}
+    .footer-links a:hover{color:white}
+    .footer-contact p{font-size:.8rem;color:rgba(255,255,255,.65);margin:9px 0}
+    .socials{display:flex;gap:9px;margin-top:17px}
+    .socials a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:white;transition:.2s}
+    .socials a:hover{background:var(--sage);color:var(--forest)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.13);padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:rgba(255,255,255,.48);font-size:.73rem}
+    /* Modal */
+    .modal{position:fixed;inset:0;z-index:2000;background:rgba(8,20,15,.9);display:none;align-items:center;justify-content:center;padding:25px}
+    .modal.open{display:flex}
+    .modal-inner{position:relative;max-width:min(1000px,95vw);max-height:90vh}
+    .modal-image{max-width:100%;max-height:82vh;object-fit:contain;border-radius:12px}
+    .modal-close{position:absolute;right:-12px;top:-15px;width:42px;height:42px;border:0;border-radius:50%;background:white;color:var(--forest);font-size:1.1rem;z-index:2}
+    .modal-video{width:min(900px,88vw);aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+    .modal-caption{text-align:center;color:white;margin-top:12px;font-size:.85rem}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#183f32;color:white;padding:12px 18px;border-radius:99px;font-size:.82rem;z-index:3000;transition:.25s;box-shadow:var(--shadow)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:1000px){
+      .nav-links{gap:15px}.nav-links a{font-size:.78rem}
+      .destination-grid{grid-template-columns:repeat(2,1fr)}
+      .about-grid{gap:45px}.video-grid{grid-template-columns:1fr 1fr}.video-card:first-child{grid-column:span 2}
+      .footer-grid{grid-template-columns:1.2fr 1fr 1fr}
+      .footer-contact{grid-column:2/4}
+    }
+    @media(max-width:760px){
+      .container{width:min(100% - 36px,var(--container))}
+      .section{padding:76px 0}
+      .nav-wrap{height:72px}.menu-toggle{display:grid;place-items:center}
+      .nav-cta{display:none}
+      .nav-links{position:absolute;left:18px;right:18px;top:80px;padding:18px;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);display:none;align-items:stretch;gap:0;flex-direction:column}
+      .nav-links.open{display:flex}
+      .nav-links li a{display:block;padding:12px 10px;font-size:.9rem}
+      .hero{min-height:720px;height:88svh}
+      .hero-bg{background-position:58% center}
+      .hero h1{font-size:clamp(2.8rem,12vw,4.5rem)}
+      .hero-desc{font-size:.95rem}
+      .hero-meta{gap:15px;flex-wrap:wrap;margin-top:36px}
+      .hero-scroll{display:none}
+      .intro-grid{grid-template-columns:1fr;gap:18px}
+      .intro-item{justify-content:flex-start}
+      .section-head{display:block;margin-bottom:28px}
+      .section-head p{margin-top:14px}
+      .destination-grid{gap:13px}
+      .destination-card{min-height:330px}
+      .about-grid,.location-grid,.contact-grid{grid-template-columns:1fr;gap:36px}
+      .about-main{height:390px}
+      .about-stamp{left:-8px}
+      .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;gap:10px}
+      .gallery-item:nth-child(1),.gallery-item:nth-child(5){grid-row:span 1}
+      .gallery-item:nth-child(3){grid-row:span 2}
+      .video-grid{grid-template-columns:1fr 1fr;gap:12px}
+      .video-card:first-child{grid-column:span 2}
+      .video-thumb,.video-card:first-child .video-thumb{height:190px}
+      .map-frame{min-height:340px}
+      .contact-form{padding:24px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+      .footer-about{grid-column:span 2}
+      .footer-contact{grid-column:auto}
+    }
+    @media(max-width:480px){
+      .hero-actions .btn{width:100%}
+      .destination-grid{grid-template-columns:1fr}
+      .destination-card{min-height:390px}
+      .about-values{grid-template-columns:1fr}
+      .gallery-grid{grid-auto-rows:145px}
+      .video-grid{grid-template-columns:1fr}
+      .video-card:first-child{grid-column:auto}
+      .video-thumb,.video-card:first-child .video-thumb{height:210px}
+      .form-row{grid-template-columns:1fr;gap:0}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .footer-about{grid-column:span 2}
+      .footer-contact{grid-column:span 2}
+      .footer-bottom{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Jelajah Desa, beranda">
+        <span class="brand-mark"><i class="fa-solid fa-mountain-sun"></i></span>
+        <span class="brand-name">JELAJAH DESA<small>WISATA ALAM SEJAHTERA</small></span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#galeri">Foto Galeri</a></li>
+          <li><a href="#video">Video Galeri</a></li>
+          <li><a href="#lokasi">Lokasi</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="#destinasi">Jelajahi Wisata <i class="fa-solid fa-arrow-right"></i></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <div class="hero-kicker"><i class="fa-solid fa-leaf"></i> Pesona alam Indonesia</div>
+        <h1>Temukan Keindahan Alam, <span>Rasakan Pengalaman</span> Tak Terlupakan.</h1>
+        <p class="hero-desc">Tempat di mana alam menyambut dengan keindahannya. Jelajahi air terjun, nikmati malam di area camping, dan temukan cerita baru di Desa Wisata Alam Sejahtera.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#destinasi">Jelajahi Destinasi <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="btn" style="border-color:rgba(255,255,255,.55);color:white" href="#tentang"><i class="fa-regular fa-circle-play"></i> Tentang Desa</a>
+        </div>
+        <div class="hero-meta">
+          <span><i class="fa-solid fa-water"></i> Wisata alam</span>
+          <span><i class="fa-solid fa-campground"></i> Petualangan</span>
+          <span><i class="fa-solid fa-camera"></i> Momen berharga</span>
+        </div>
+      </div>
+      <div class="hero-scroll">Scroll untuk menjelajah ↓</div>
+    </section>
+
+    <div class="intro-strip">
+      <div class="container intro-grid">
+        <div class="intro-item"><i class="fa-solid fa-mountain-sun"></i><div><strong>Alam yang Memikat</strong><small>Panorama hijau dan udara segar</small></div></div>
+        <div class="intro-item"><i class="fa-solid fa-heart"></i><div><strong>Pengalaman Berkesan</strong><small>Aktivitas untuk setiap perjalanan</small></div></div>
+        <div class="intro-item"><i class="fa-solid fa-compass"></i><div><strong>Jelajahi Lebih Dekat</strong><small>Temukan destinasi pilihanmu</small></div></div>
+      </div>
+    </div>
+
+    <section class="section destinations" id="destinasi">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Destinasi pilihan</span><h2>Jelajahi Pesona<br>Desa Kami</h2></div>
+          <p>Dari gemuruh air terjun hingga suasana malam di alam terbuka, setiap sudut menawarkan pengalaman yang layak dikenang.</p>
+        </div>
+        <div class="destination-grid">
+          <article class="destination-card">
+            <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=850&q=85" alt="Air terjun di tengah hutan hijau" loading="lazy">
+            <div class="destination-content"><span class="destination-tag">Wisata alam</span><h3>Air Terjun</h3><p>Nikmati kesejukan air dan suasana hutan yang asri.</p><a href="#galeri">Lihat keindahan <i class="fa-solid fa-arrow-right"></i></a></div>
+          </article>
+          <article class="destination-card">
+            <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=850&q=85" alt="Tenda camping di alam terbuka" loading="lazy">
+            <div class="destination-content"><span class="destination-tag">Petualangan</span><h3>Area Camping</h3><p>Habiskan waktu di bawah langit terbuka bersama alam.</p><a href="#galeri">Lihat keindahan <i class="fa-solid fa-arrow-right"></i></a></div>
+          </article>
+          <article class="destination-card">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=850&q=85" alt="Hidangan kuliner lokal tersaji di meja" loading="lazy">
+            <div class="destination-content"><span class="destination-tag">Cita rasa lokal</span><h3>Wisata Kuliner</h3><p>Kenali cita rasa lokal melalui sajian khas daerah.</p><a href="#galeri">Lihat keindahan <i class="fa-solid fa-arrow-right"></i></a></div>
+          </article>
+          <article class="destination-card">
+            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=850&q=85" alt="Pemandangan alam saat matahari terbit" loading="lazy">
+            <div class="destination-content"><span class="destination-tag">Eksplorasi</span><h3>Spot Foto Alam</h3><p>Abadikan momen dengan latar pemandangan menawan.</p><a href="#galeri">Lihat keindahan <i class="fa-solid fa-arrow-right"></i></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="tentang">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <img class="about-main" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1100&q=85" alt="Hutan hijau yang rimbun" loading="lazy">
+          <img class="about-small" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=650&q=85" alt="Pemandangan danau dan pegunungan" loading="lazy">
+          <div class="about-stamp">ALAM<br>UNTUK<br>DINIKMATI</div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Tentang kami</span>
+          <h2>Menghadirkan Cerita dari Keindahan Alam.</h2>
+          <p>Desa Wisata Alam Sejahtera merupakan konsep desa wisata yang mengangkat potensi alam dan kehidupan lokal sebagai daya tarik bagi pengunjung. Melalui Jelajah Desa, informasi destinasi disajikan dalam satu ruang digital yang mudah dijelajahi.</p>
+          <p>Kami ingin memperkenalkan pengalaman wisata yang dekat dengan alam, mulai dari menikmati air terjun, berkemah, mencicipi kuliner lokal, hingga mengabadikan panorama desa.</p>
+          <div class="about-values">
+            <div class="value-item"><span class="value-icon"><i class="fa-solid fa-seedling"></i></span><div><strong>Visi</strong><small>Mengenalkan potensi wisata yang lestari dan berdaya saing.</small></div></div>
+            <div class="value-item"><span class="value-icon"><i class="fa-solid fa-people-group"></i></span><div><strong>Misi</strong><small>Mendorong pengalaman wisata yang menghargai alam dan masyarakat.</small></div></div>
+          </div>
+          <a class="btn btn-primary" href="#kontak">Hubungi Pengelola <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="galeri">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Momen dalam gambar</span><h2>Galeri Keindahan Alam</h2></div>
+          <p>Lihat lebih dekat suasana dan daya tarik Desa Wisata Alam Sejahtera melalui pilihan foto berikut.</p>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter kategori foto">
+          <button class="filter-btn active" data-filter="semua">Semua Foto</button>
+          <button class="filter-btn" data-filter="air-terjun">Air Terjun</button>
+          <button class="filter-btn" data-filter="camping">Camping</button>
+          <button class="filter-btn" data-filter="kuliner">Kuliner</button>
+          <button class="filter-btn" data-filter="alam">Spot Alam</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <button class="gallery-item" data-category="air-terjun" data-full="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1800&q=90" data-caption="Air Terjun — Kesegaran alam"><img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=900&q=85" alt="Air terjun mengalir di antara pepohonan" loading="lazy"><span class="gallery-caption">Air Terjun<small>Pesona alam</small></span></button>
+          <button class="gallery-item" data-category="camping" data-full="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1800&q=90" data-caption="Camping — Malam di alam terbuka"><img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=85" alt="Tenda camping di alam terbuka" loading="lazy"><span class="gallery-caption">Area Camping<small>Petualangan alam</small></span></button>
+          <button class="gallery-item" data-category="kuliner" data-full="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=90" data-caption="Kuliner — Sajian lokal"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Hidangan makanan lokal" loading="lazy"><span class="gallery-caption">Kuliner Lokal<small>Cita rasa daerah</small></span></button>
+          <button class="gallery-item" data-category="alam" data-full="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=90" data-caption="Panorama — Cahaya pagi"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85" alt="Pemandangan matahari terbit di alam" loading="lazy"><span class="gallery-caption">Panorama Pagi<small>Spot foto alam</small></span></button>
+          <button class="gallery-item" data-category="alam" data-full="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=90" data-caption="Danau dan Pegunungan — Lanskap alam"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Danau dengan latar pegunungan" loading="lazy"><span class="gallery-caption">Danau & Pegunungan<small>Keindahan lanskap</small></span></button>
+          <button class="gallery-item" data-category="air-terjun" data-full="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1800&q=90" data-caption="Hutan tropis — Rimbun dan hijau"><img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=85" alt="Tanaman hijau di hutan tropis" loading="lazy"><span class="gallery-caption">Hutan Tropis<small>Nuansa sejuk</small></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section videos" id="video">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">Cerita melalui video</span><h2>Rasakan Suasananya</h2></div>
+          <p>Video pilihan untuk memberikan gambaran suasana alam dan aktivitas yang dapat dinikmati di desa wisata.</p>
+        </div>
+        <div class="video-grid">
+          <article class="video-card">
+            <button class="video-thumb video-open" data-video="https://www.w3schools.com/html/mov_bbb.mp4" data-title="Jelajah Alam — Video contoh">
+              <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1000&q=85" alt="Pratinjau video air terjun" loading="lazy"><span class="play-icon"><i class="fa-solid fa-play"></i></span>
+            </button>
+            <div class="video-info"><small>Video pilihan</small><h3>Jelajah Keindahan Alam</h3><p>Kenali suasana alam melalui video pengenalan. Ganti video contoh dengan dokumentasi desa.</p></div>
+          </article>
+          <article class="video-card">
+            <button class="video-thumb video-open" data-video="https://www.w3schools.com/html/mov_bbb.mp4" data-title="Petualangan Camping — Video contoh">
+              <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=850&q=85" alt="Pratinjau video camping" loading="lazy"><span class="play-icon"><i class="fa-solid fa-play"></i></span>
+            </button>
+            <div class="video-info"><small>Aktivitas wisata</small><h3>Petualangan di Alam Terbuka</h3><p>Gambaran aktivitas camping dan menikmati suasana alam.</p></div>
+          </article>
+          <article class="video-card">
+            <button class="video-thumb video-open" data-video="https://www.w3schools.com/html/mov_bbb.mp4" data-title="Pesona Desa — Video contoh">
+              <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=850&q=85" alt="Pratinjau video panorama alam" loading="lazy"><span class="play-icon"><i class="fa-solid fa-play"></i></span>
+            </button>
+            <div class="video-info"><small>Pesona lokal</small><h3>Panorama dan Kehidupan Desa</h3><p>Kenali keindahan lanskap dan suasana lingkungan desa.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section location" id="lokasi">
+      <div class="container location-grid">
+        <div class="location-copy">
+          <span class="eyebrow">Rencanakan perjalanan</span>
+          <h2>Temukan Lokasi Kami</h2>
+          <p>Rencanakan kunjungan dan temukan lokasi Desa Wisata Alam Sejahtera. Informasi lokasi di bawah ini masih berupa contoh dan perlu diperbarui sesuai alamat desa yang sebenarnya.</p>
+          <div class="location-detail"><i class="fa-solid fa-location-dot"></i><div><strong>Alamat</strong><span>Desa Wisata Alam Sejahtera<br>Lokasi studi kasus — lengkapi alamat resmi</span></div></div>
+          <div class="location-detail"><i class="fa-regular fa-clock"></i><div><strong>Informasi kunjungan</strong><span>Hubungi pengelola untuk jadwal dan ketentuan kunjungan.</span></div></div>
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Desa+Wisata+Alam+Sejahtera" target="_blank" rel="noopener">Buka Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <p class="map-note">Catatan: ganti pencarian peta dengan alamat atau koordinat resmi sebelum website dipublikasikan.</p>
+        </div>
+        <iframe class="map-frame" title="Peta pencarian Desa Wisata Alam Sejahtera" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Indonesia&output=embed" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="section contact" id="kontak">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Kami siap membantu</span>
+          <h2>Mari Rencanakan Kunjunganmu.</h2>
+          <p>Punya pertanyaan mengenai destinasi atau rencana kunjungan? Hubungi pengelola melalui informasi kontak berikut. Data kontak ini merupakan placeholder untuk keperluan demonstrasi.</p>
+          <div class="contact-card"><i class="fa-brands fa-whatsapp"></i><div><strong>WhatsApp</strong><span>+62 812-0000-0000 (placeholder)</span></div></div>
+          <div class="contact-card"><i class="fa-regular fa-envelope"></i><div><strong>Email</strong><span>info@jelajahdesa.example</span></div></div>
+          <div class="contact-card"><i class="fa-solid fa-location-dot"></i><div><strong>Alamat</strong><span>Desa Wisata Alam Sejahtera (lokasi ilustratif)</span></div></div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <h3 class="form-title">Kirim Pesan</h3>
+          <p class="form-subtitle">Isi formulir berikut. Untuk pengiriman pesan sungguhan, hubungkan formulir ke backend atau layanan formulir.</p>
+          <div class="form-row">
+            <div class="form-group"><label for="name">Nama lengkap</label><input id="name" name="name" type="text" placeholder="Nama Anda" required></div>
+            <div class="form-group"><label for="email">Alamat email</label><input id="email" name="email" type="email" placeholder="nama@email.com" required></div>
+          </div>
+          <div class="form-group"><label for="subject">Subjek</label><input id="subject" name="subject" type="text" placeholder="Keperluan Anda" required></div>
+          <div class="form-group"><label for="message">Pesan</label><textarea id="message" name="message" placeholder="Tuliskan pesan Anda di sini..." required></textarea></div>
+          <button class="btn btn-primary" type="submit">Kirim Pesan <i class="fa-solid fa-paper-plane"></i></button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#home"><span class="brand-mark"><i class="fa-solid fa-mountain-sun"></i></span><span class="brand-name">JELAJAH DESA<small>WISATA ALAM SEJAHTERA</small></span></a>
+          <p>Ruang digital untuk mengenal potensi wisata alam, budaya, dan pengalaman lokal Desa Wisata Alam Sejahtera.</p>
+          <div class="socials">
+            <a href="#kontak" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#kontak" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#kontak" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div><h4>Navigasi</h4><ul class="footer-links"><li><a href="#home">Home</a></li><li><a href="#tentang">Tentang Kami</a></li><li><a href="#galeri">Foto Galeri</a></li><li><a href="#video">Video Galeri</a></li></ul></div>
+        <div><h4>Jelajahi</h4><ul class="footer-links"><li><a href="#destinasi">Destinasi Wisata</a></li><li><a href="#lokasi">Lokasi</a></li><li><a href="#kontak">Kontak</a></li></ul></div>
+        <div class="footer-contact"><h4>Informasi</h4><p><i class="fa-solid fa-location-dot"></i> Desa Wisata Alam Sejahtera</p><p><i class="fa-regular fa-envelope"></i> info@jelajahdesa.example</p><p><i class="fa-brands fa-whatsapp"></i> +62 812-0000-0000</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Jelajah Desa. Seluruh hak cipta dilindungi.</span><span>Proyek UAS — Anggi Ayu Aulia | 24552010220</span></div>
+    </div>
+  </footer>
+
+  <!-- Modal foto -->
+  <div class="modal" id="imageModal" aria-hidden="true" role="dialog" aria-label="Tampilan foto">
+    <div class="modal-inner"><button class="modal-close" data-close="imageModal" aria-label="Tutup foto"><i class="fa-solid fa-xmark"></i></button><img class="modal-image" id="modalImage" src="" alt=""><p class="modal-caption" id="modalCaption"></p></div>
+  </div>
+  <!-- Modal video -->
+  <div class="modal" id="videoModal" aria-hidden="true" role="dialog" aria-label="Pemutar video">
+    <div class="modal-inner"><button class="modal-close" data-close="videoModal" aria-label="Tutup video"><i class="fa-solid fa-xmark"></i></button><video class="modal-video" id="modalVideo" controls playsinline></video><p class="modal-caption" id="videoCaption"></p></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
+
+    // Active navigation based on visible section
+    const observedSections = document.querySelectorAll('main section[id]');
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    observedSections.forEach(section => navObserver.observe(section));
+
+    // Gallery category filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+      filterButtons.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      galleryItems.forEach(item => {
+        item.hidden = filter !== 'semua' && item.dataset.category !== filter;
+      });
+    }));
+
+    // Image lightbox
+    const imageModal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalCaption = document.getElementById('modalCaption');
+    galleryItems.forEach(item => item.addEventListener('click', () => {
+      const img = item.querySelector('img');
+      modalImage.src = item.dataset.full || img.src;
+      modalImage.alt = img.alt;
+      modalCaption.textContent = item.dataset.caption || img.alt;
+      openModal(imageModal);
+    }));
+
+    // Video preview modal (replace sample MP4 with official village video)
+    const videoModal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    document.querySelectorAll('.video-open').forEach(button => button.addEventListener('click', () => {
+      modalVideo.src = button.dataset.video;
+      document.getElementById('videoCaption').textContent = button.dataset.title || 'Video wisata';
+      openModal(videoModal);
+      modalVideo.play().catch(() => {});
+    }));
+
+    function openModal(modal) {
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('no-scroll');
+    }
+    function closeModal(modal) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('no-scroll');
+      if (modal === videoModal) { modalVideo.pause(); modalVideo.removeAttribute('src'); modalVideo.load(); }
+    }
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeModal(document.getElementById(button.dataset.close))));
+    [imageModal, videoModal].forEach(modal => modal.addEventListener('click', event => { if (event.target === modal) closeModal(modal); }));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        if (imageModal.classList.contains('open')) closeModal(imageModal);
+        if (videoModal.classList.contains('open')) closeModal(videoModal);
+      }
+    });
+
+    // Contact form: front-end validation + mailto fallback (no backend configured)
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || !email || !subject || !message) {
+        formMessage.textContent = 'Mohon lengkapi seluruh kolom sebelum mengirim pesan.';
+        formMessage.className = 'form-message error'; return;
+      }
+      if (!emailValid) {
+        formMessage.textContent = 'Format email belum valid. Periksa kembali alamat email Anda.';
+        formMessage.className = 'form-message error'; return;
+      }
+      const mailBody = `Nama: ${name}\nEmail: ${email}\n\n${message}`;
+      formMessage.textContent = 'Validasi berhasil. Aplikasi email akan dibuka untuk mengirim pesan (alamat penerima perlu diganti dengan email resmi pengelola).';
+      formMessage.className = 'form-message success';
+      // Placeholder recipient; replace with the official contact email before publishing.
+      window.location.href = `mailto:info@jelajahdesa.example?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
